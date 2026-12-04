@@ -51,13 +51,10 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            shell: bash
             command: bash verify.sh --full
           - os: macos-latest
-            shell: bash
             command: bash verify.sh --full
           - os: windows-latest
-            shell: pwsh
             command: pwsh -File ./verify.ps1 -Full
     steps:
       - name: Check out the repository
@@ -69,7 +66,6 @@ jobs:
           node-version: 22
 
       - name: Run the self-check
-        shell: ${{ matrix.shell }}
         env:
           DSH_HOME: ${{ runner.temp }}/dsh-home
         run: ${{ matrix.command }}
