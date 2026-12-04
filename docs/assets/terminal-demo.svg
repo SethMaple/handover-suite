@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="780" viewBox="0 0 920 780" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" role="img" aria-label="handover-kit 终端演示：init、status、execute 的真实输出">
+  <title>handover-kit — terminal demo</title>
+  <defs>
+    <clipPath id="win">
+      <rect x="0" y="0" width="920" height="780" rx="10" ry="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#win)">
+    <rect x="0" y="0" width="920" height="780" fill="#0d1117"/>
+    <rect x="0" y="0" width="920" height="40" fill="#161b22"/>
+    <line x1="0" y1="40.5" x2="920" y2="40.5" stroke="#30363d" stroke-width="1"/>
+    <circle cx="26" cy="20" r="6" fill="#ff5f56"/>
+    <circle cx="48" cy="20" r="6" fill="#ffbd2e"/>
+    <circle cx="70" cy="20" r="6" fill="#27c93f"/>
+    <text x="460" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#8b949e">handover-kit — bash</text>
+  <text x="24" y="73" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#7ee787">$ npx handover-kit init --agent generic</tspan></text>
+  <text x="24" y="95" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">已创建 </tspan>4 个文件：</text>
+  <text x="24" y="117" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">  + </tspan><tspan fill="#79c0ff">.handover/state.json</tspan></text>
+  <text x="24" y="139" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">  + </tspan><tspan fill="#79c0ff">.handover/journal.md</tspan></text>
+  <text x="24" y="161" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">  + </tspan><tspan fill="#79c0ff">.handover/config.json</tspan></text>
+  <text x="24" y="183" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">  + </tspan><tspan fill="#79c0ff">.handover/.gitignore</tspan></text>
+  <text x="24" y="227" xml:space="preserve" font-size="15" fill="#c9d1d9">下一步：</text>
+  <text x="24" y="249" xml:space="preserve" font-size="15" fill="#c9d1d9">  编辑 <tspan fill="#79c0ff">.handover/state.json</tspan> 填好目标与最近任务</text>
+  <text x="24" y="271" xml:space="preserve" font-size="15" fill="#c9d1d9">  handover-kit execute --next "&lt;下一步&gt;"</text>
+  <text x="24" y="293" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#7ee787">$ npx handover-kit status</tspan></text>
+  <text x="24" y="315" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#79c0ff">handover-kit </tspan>1.1.0 · demo</text>
+  <text x="24" y="337" xml:space="preserve" font-size="15" fill="#c9d1d9">状态 <tspan fill="#3fb950">active</tspan> · 规格 1.0 · 更新 2026-12-04T17:01:43.017Z（0h 前）</text>
+  <text x="24" y="359" xml:space="preserve" font-size="15" fill="#c9d1d9">交接 0 次 · 章节 12/12 · <tspan fill="#d29922">校验 有问题</tspan></text>
+  <text x="24" y="381" xml:space="preserve" font-size="15" fill="#c9d1d9">下一步：（下一步具体做什么）</text>
+  <text x="24" y="403" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#f85149">✗ </tspan><tspan fill="#79c0ff">latestTask.summary</tspan>: required — the new session must know what you were doing</text>
+  <text x="24" y="425" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#f85149">✗ </tspan><tspan fill="#79c0ff">latestTask.completion</tspan>: required — say what is verified and what is left</text>
+  <text x="24" y="447" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#d29922">! </tspan><tspan fill="#79c0ff">constraints</tspan> is empty — the new session may violate local rules</text>
+  <text x="24" y="469" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#d29922">! </tspan><tspan fill="#79c0ff">risks</tspan> is empty</text>
+  <text x="24" y="491" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#d29922">! </tspan><tspan fill="#79c0ff">acceptance</tspan> is empty — completion cannot be verified</text>
+  <text x="24" y="513" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#7ee787">$ npx handover-kit execute --journal demo-journal.md --next "continue from the journal"</tspan></text>
+  <text x="24" y="535" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#3fb950">已写入 </tspan><tspan fill="#79c0ff">.handover/journal.md</tspan>（归档 <tspan fill="#79c0ff">.handover/archive/2026-12-04T17-01-44-556Z-adaaeebf.md</tspan>）</text>
+  <text x="24" y="557" xml:space="preserve" font-size="15" fill="#c9d1d9">状态 <tspan fill="#3fb950">handed-over</tspan> · 触发 manual · 待办 2 条</text>
+  <text x="24" y="601" xml:space="preserve" font-size="15" fill="#c9d1d9">下一步：新开会话，把 <tspan fill="#79c0ff">.handover/seed.md</tspan> 作为第一条消息发过去。</text>
+  <text x="24" y="623" xml:space="preserve" font-size="15" fill="#c9d1d9">（<tspan fill="#79c0ff">embed</tspan> 模式已含交接全文；<tspan fill="#79c0ff">reference</tspan> 模式只给指针和摘要）</text>
+  <text x="24" y="645" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#7ee787">$ npx handover-kit status</tspan></text>
+  <text x="24" y="667" xml:space="preserve" font-size="15" fill="#c9d1d9"><tspan fill="#79c0ff">handover-kit </tspan>1.1.0 · demo</text>
+  <text x="24" y="689" xml:space="preserve" font-size="15" fill="#c9d1d9">状态 <tspan fill="#3fb950">handed-over</tspan> · 规格 1.0 · 更新 2026-12-04T17:01:44.556Z（0h 前）</text>
+  <text x="24" y="711" xml:space="preserve" font-size="15" fill="#c9d1d9">交接 1 次 · 章节 12/12 · <tspan fill="#3fb950">校验 通过</tspan></text>
+  <text x="24" y="733" xml:space="preserve" font-size="15" fill="#c9d1d9">最近任务：给 fetchProfile 加 429 指数退避重试</text>
+  <text x="24" y="755" xml:space="preserve" font-size="15" fill="#c9d1d9">下一步：补 429 指数退避的单元测试</text>
+  </g>
+</svg>

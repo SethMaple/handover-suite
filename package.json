@@ -1,0 +1,38 @@
+{
+  "name": "handover-suite",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Session handover for AI coding agents: a DSH host plugin that opens the next session, plus a cross-agent kit that keeps the handover on disk.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SethMaple",
+  "homepage": "https://github.com/SethMaple/handover-suite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SethMaple/handover-suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SethMaple/handover-suite/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/handover-plugin.test.mjs tests/repo.test.mjs",
+    "test:kit": "node --test kit/source/test",
+    "test:all": "node --test tests/ && node --test kit/source/test",
+    "check:version": "node scripts/check-version.mjs --check",
+    "checksums": "node scripts/checksums.mjs",
+    "checksums:check": "node scripts/checksums.mjs --check"
+  },
+  "keywords": [
+    "handover",
+    "context-window",
+    "session",
+    "agent",
+    "mcp",
+    "dsh",
+    "claude-code",
+    "codex"
+  ]
+}

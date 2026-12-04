@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# CHECKSUMS.txt holds SHA-256 of the files as shipped. Line-ending conversion on
+# checkout would break every hash, so text files are forced to LF everywhere.
+*.sh       text eol=lf
+*.mjs      text eol=lf
+*.js       text eol=lf
+*.json     text eol=lf
+*.md       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.txt      text eol=lf
+*.ps1      text eol=lf
+VERSION    text eol=lf
+
+# Binary assets
+*.png      binary
+*.jpg      binary
+*.ico      binary
+*.tgz      binary

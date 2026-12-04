@@ -1,0 +1,127 @@
+name: Bug report
+description: Report a reproducible problem with handover-suite.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a problem. A precise report is much easier to fix.
+
+        **Never paste tokens, API keys, credentials, private session contents, or any other secret into this issue.** Redact any path you do not want to make public.
+
+  - type: dropdown
+    id: install-target
+    attributes:
+      label: Which part of the suite did you install?
+      description: Pick the part that the problem comes from.
+      options:
+        - host only (DSH plugin and skill)
+        - kit only (handover-kit)
+        - both host and kit
+    validations:
+      required: true
+
+  - type: dropdown
+    id: clients
+    attributes:
+      label: Which client(s) are involved?
+      description: Select every client you used. Put the exact version in the next field.
+      multiple: true
+      options:
+        - DSH mobile app
+        - DSH desktop app
+        - DSH CLI
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: client-version
+    attributes:
+      label: Client version
+      description: The version shown by the client(s) selected above, for example 2.4.0.
+      placeholder: 2.4.0
+    validations:
+      required: false
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Android
+    validations:
+      required: true
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js version
+      description: Output of `node --version`. Needed for kit problems; write "not applicable" for host-only problems.
+      placeholder: v22.11.0
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps starting from a clean state. Include the exact commands you ran.
+      placeholder: |
+        1. Run `bash install.sh --host`
+        2. Open DSH and ask ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Paste the exact error text, not a paraphrase.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: verify-output
+    attributes:
+      label: Output of verify.sh / verify.ps1 (optional)
+      description: Output of `bash verify.sh --full` or `powershell -ExecutionPolicy Bypass -File .\verify.ps1 -Full`. This output usually contains absolute paths, so review it and redact anything private before pasting.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find the same problem.
+          required: true
+        - label: I removed tokens, credentials, API keys, and private session contents from this report.
+          required: true
+        - label: I can reproduce this on the latest release.
+          required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        If the report involves a security vulnerability, stop here and follow `SECURITY.md` instead of opening a public issue.

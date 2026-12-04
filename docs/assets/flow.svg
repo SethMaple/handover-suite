@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif" role="img" aria-label="会话交接流程：handover_status 触发，handover_execute 写入交接，新会话接续">
+  <title>handover 交接流程</title>
+  <desc>上下文占比达到阈值后触发交接；execute 写入 12 段交接 MD 与 state.json；auto 直接建新会话，draft 只暂存并等用户在新对话里发「继续交接」；新会话以核心要求与合规准则优先于后续计划。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#0969da"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="360" fill="#ffffff"/>
+  <text x="24" y="80" font-size="13" font-weight="600" fill="#57606a"><tspan fill="#0969da">01</tspan> 触发</text>
+  <text x="300" y="80" font-size="13" font-weight="600" fill="#57606a"><tspan fill="#0969da">02</tspan> 交接</text>
+  <text x="768" y="80" font-size="13" font-weight="600" fill="#57606a"><tspan fill="#0969da">03</tspan> 接续</text>
+  <rect x="24" y="98" width="232" height="152" rx="10" ry="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.6"/>
+  <rect x="300" y="98" width="248" height="152" rx="10" ry="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.6"/>
+  <rect x="572" y="70" width="176" height="74" rx="10" ry="10" fill="#eaf2ff" stroke="#0969da" stroke-width="1.6"/>
+  <rect x="572" y="200" width="176" height="96" rx="10" ry="10" fill="#eaf2ff" stroke="#0969da" stroke-width="1.6"/>
+  <rect x="768" y="98" width="168" height="152" rx="10" ry="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.6"/>
+  <path d="M256 174 H300" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M548 120 H560 V107 H572" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M548 228 H560 V248 H572" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M748 107 H756 V174" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M748 248 H756 V174" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M756 174 H768" fill="none" stroke="#0969da" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <text x="40" y="134" font-size="17" font-weight="700" fill="#1f2328">handover_status</text>
+  <text x="40" y="162" font-size="13" fill="#424a53">读当前上下文占比</text>
+  <text x="40" y="185" font-size="13" fill="#424a53">默认阈值 0.5（50%）</text>
+  <text x="40" y="208" font-size="13" fill="#424a53">占比 ≥ 阈值 → 建议交接</text>
+  <text x="40" y="231" font-size="13" fill="#424a53">返回占用 / 窗口 / 推荐模型</text>
+  <text x="316" y="134" font-size="17" font-weight="700" fill="#1f2328">handover_execute</text>
+  <text x="316" y="162" font-size="13" fill="#424a53">写入 12 段交接 MD</text>
+  <text x="316" y="185" font-size="13" fill="#424a53">+ .handover/state.json</text>
+  <text x="316" y="208" font-size="13" fill="#424a53">+ .handover/seed.md</text>
+  <text x="588" y="106" font-size="17" font-weight="700" fill="#1f2328">auto</text>
+  <text x="588" y="134" font-size="13" fill="#424a53">直接建新会话</text>
+  <text x="588" y="236" font-size="17" font-weight="700" fill="#1f2328">draft</text>
+  <text x="588" y="264" font-size="13" fill="#424a53">只暂存，不建新会话</text>
+  <text x="588" y="287" font-size="13" fill="#424a53">等用户发「继续交接」</text>
+  <text x="784" y="134" font-size="17" font-weight="700" fill="#1f2328">新会话接续</text>
+  <text x="784" y="162" font-size="13" fill="#424a53">收到交接内容</text>
+  <text x="784" y="185" font-size="13" fill="#424a53">核心要求、合规准则</text>
+  <text x="784" y="208" font-size="13" fill="#424a53">优先于「后续计划」</text>
+  <text x="784" y="231" font-size="13" fill="#424a53">冲突时以前者为准</text>
+</svg>

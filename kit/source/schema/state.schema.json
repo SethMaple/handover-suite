@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handover-kit.dev/schema/state-1.0.json",
+  "title": "handover-kit state",
+  "description": "Machine-readable state for handover-spec 1.0. The journal (.handover/journal.md) is rendered from this object.",
+  "type": "object",
+  "required": ["specVersion", "project", "status", "goal", "finalGoal", "progress", "latestTask", "nextSteps"],
+  "additionalProperties": true,
+  "properties": {
+    "specVersion": { "const": "1.0" },
+    "project": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string", "minLength": 1 } }
+    },
+    "status": { "enum": ["active", "handover-requested", "handed-over", "blocked", "done"] },
+    "goal": { "type": "string", "minLength": 1 },
+    "finalGoal": { "type": "string", "minLength": 1 },
+    "session": {
+      "type": "object",
+      "properties": {
+        "agent": { "type": "string" },
+        "model": { "type": "string" },
+        "reasoningEffort": { "type": "string" },
+        "id": { "type": "string" }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["manual", "threshold", "degradation", "goal-drift", "schedule"] },
+        "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "threshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "required": ["summary"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "completed": { "type": "array", "items": { "type": "string" } },
+        "remaining": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "latestTask": {
+      "type": "object",
+      "required": ["summary", "completion"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "completion": { "type": "string", "minLength": 1 },
+        "verified": { "type": "array", "items": { "type": "string" } },
+        "pending": { "type": "array", "items": { "type": "string" } },
+        "blockedBy": { "type": ["string", "null"] }
+      }
+    },
+    "nextSteps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["action"],
+        "properties": {
+          "id": { "type": "string" },
+          "action": { "type": "string", "minLength": 1 },
+          "files": { "type": "array", "items": { "type": "string" } },
+          "command": { "type": "string" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision"],
+        "properties": {
+          "decision": { "type": "string" },
+          "reason": { "type": "string" },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string" },
+          "state": { "type": "string" }
+        }
+      }
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["criterion"],
+        "properties": {
+          "id": { "type": "string" },
+          "criterion": { "type": "string" },
+          "met": { "type": "boolean" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk"],
+        "properties": {
+          "risk": { "type": "string" },
+          "trigger": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "handovers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "at"],
+        "properties": {
+          "id": { "type": "string" },
+          "at": { "type": "string", "format": "date-time" },
+          "fromSession": { "type": "string" },
+          "toSession": { "type": "string" },
+          "agent": { "type": "string" },
+          "model": { "type": "string" },
+          "trigger": { "type": "string" },
+          "journal": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    }
+  }
+}

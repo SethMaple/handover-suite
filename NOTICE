@@ -1,0 +1,50 @@
+# Scope, provenance and third-party notices
+
+`LICENSE` (MIT) applies to every first-party file in this repository: `host/`,
+`kit/`, the install / uninstall / verify scripts, `scripts/`, `tests/` and the
+documentation. This file records what that license does **not** cover and where
+the code came from.
+
+## What this project is, and is not
+
+- This is an **independent, community project**. It is not part of DeepSeek
+  Harness (DSH), is not published by DSH's authors, and is not endorsed by them.
+- The host part (`host/`) is a Cordis plugin plus a skill written against DSH's
+  public plugin API (`tools`, `sessionController`, `tokenMeter`, `llm`,
+  `agents` injections). It contains **no** code copied from DSH: the plugin has
+  no imports at all (`node:crypto`, `node:fs`, `node:os`, `node:path` only) and
+  declares its tool schemas directly instead of importing host packages.
+- The kit part (`kit/`) is the `handover-kit` package maintained by this
+  project. Its npm version tracks the suite version (see
+  `docs/PUBLISHING.md`).
+- No DSH source code, binary, asset or API definition is redistributed here.
+  Installing the host part requires a DSH installation that the user already
+  owns; this repository contains nothing from it.
+
+## Third-party code
+
+There is no bundled third-party runtime code.
+
+- The kit has zero runtime dependencies. Node.js (>= 20) is a prerequisite the
+  user installs, not something redistributed here.
+- The host plugin has zero imports outside the Node.js standard library.
+- The test suite uses only `node:test` and `node:assert`.
+- The SVG images under `docs/assets/` are hand-authored; the terminal one
+  renders this project's own command output. They embed no third-party fonts,
+  images or scripts.
+
+## Names and trademarks
+
+"DeepSeek", "DeepSeek Harness" and "DSH" are names of their respective owner.
+They are used here only to describe what this project plugs into
+(nominative use). Product names of other clients (Claude Code, Codex, Cursor,
+Gemini CLI, Qoder, WorkBuddy) are likewise used only to describe integration
+targets, and are trademarks of their respective owners.
+
+## If you fork or republish
+
+- Keep `LICENSE` and this `NOTICE` with the copy, as MIT requires.
+- If you change the copyright holder in `LICENSE`, say so in your release
+  notes; do not present the fork as the original project.
+- If you add third-party code, add its license to this file and to the
+  `third-party` section of the README.

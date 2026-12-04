@@ -1,0 +1,46 @@
+# --- editors and OS noise -------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+.editorconfig.bak
+
+# --- node -----------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.npmrc
+corepack/
+
+# --- build output and packaging -------------------------------------------
+# Release tarballs are release assets, not repository content.
+*.tgz
+*.tar.gz
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+
+# --- local verification scratch -------------------------------------------
+.verify-tmp/
+handover-verify-*/
+.tmp/
+
+# --- backups created by the install / patch scripts ------------------------
+*.bak
+*.bak-*
+cordis.patch.yml.bak-*
+
+# --- handover runtime scratch inside a working copy ------------------------
+# A project's .handover/ journal is meant to be committed; only the plugin's
+# transient files are ignored.
+**/.handover/pending.json
+**/.handover/*.tmp-*
+**/.handover/*.lock
+!kit/source/examples/demo/.handover/

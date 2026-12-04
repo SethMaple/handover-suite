@@ -1,0 +1,7 @@
+{
+  "specVersion": "1.0",
+  "threshold": 0.5,
+  "staleAfterHours": 24,
+  "language": "zh",
+  "archiveLimit": 50
+}

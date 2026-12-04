@@ -1,0 +1,62 @@
+{
+  "name": "handover-kit",
+  "version": "1.1.0",
+  "description": "Agent-agnostic session handover: a 12-section Markdown journal, a machine-readable state file, a CLI, an MCP stdio server and rule-file exporters for Claude Code, Codex, Gemini CLI, Cursor, Qoder, WorkBuddy and DSH.",
+  "type": "module",
+  "bin": {
+    "handover-kit": "./bin/handover-kit.js",
+    "handover": "./bin/handover-kit.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./spec": "./src/core/spec.js",
+    "./mcp": "./src/mcp/server.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "docs",
+    "scripts",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/handover-kit.js && node --check src/cli.js && node --check src/mcp/server.js && node --check scripts/smoke.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "demo": "node scripts/smoke.mjs examples/demo && node bin/handover-kit.js status --dir examples/demo"
+  },
+  "keywords": [
+    "agent",
+    "handover",
+    "context",
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "codex",
+    "gemini",
+    "cursor",
+    "qoder",
+    "workbuddy",
+    "dsh",
+    "session"
+  ],
+  "author": "SethMaple",
+  "homepage": "https://github.com/SethMaple/handover-suite/tree/main/kit/source#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SethMaple/handover-suite.git",
+    "directory": "kit/source"
+  },
+  "bugs": {
+    "url": "https://github.com/SethMaple/handover-suite/issues"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+        node:
+          - 20
+          - 22
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Check VERSION against every package manifest
+        run: node scripts/check-version.mjs --check
+
+      - name: Run host plugin unit tests
+        run: node --test tests/handover-plugin.test.mjs tests/repo.test.mjs
+
+      - name: Run kit unit tests
+        shell: bash
+        run: cd kit/source && node --test
+
+  verify:
+    name: verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            shell: bash
+            command: bash verify.sh --full
+          - os: macos-latest
+            shell: bash
+            command: bash verify.sh --full
+          - os: windows-latest
+            shell: pwsh
+            command: pwsh -File ./verify.ps1 -Full
+    env:
+      DSH_HOME: ${{ runner.temp }}/dsh-home
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the self-check
+        shell: ${{ matrix.shell }}
+        run: ${{ matrix.command }}
+
+  pack:
+    name: pack (npm pack, ubuntu-latest)
+    needs:
+      - test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check that the kit packages cleanly
+        working-directory: kit/source
+        run: npm pack --dry-run
+
+      - name: Check that every package.json files entry exists
+        working-directory: kit/source
+        run: |
+          node -e "
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const files = pkg.files || [];
+          const missing = files.filter((entry) => !fs.existsSync(entry));
+          if (missing.length > 0) {
+            console.error('missing package.json files entries: ' + missing.join(', '));
+            process.exit(1);
+          }
+          console.log('all ' + files.length + ' package.json files entries exist');
+          "
