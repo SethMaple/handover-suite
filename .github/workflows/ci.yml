@@ -59,8 +59,6 @@ jobs:
           - os: windows-latest
             shell: pwsh
             command: pwsh -File ./verify.ps1 -Full
-    env:
-      DSH_HOME: ${{ runner.temp }}/dsh-home
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -72,6 +70,8 @@ jobs:
 
       - name: Run the self-check
         shell: ${{ matrix.shell }}
+        env:
+          DSH_HOME: ${{ runner.temp }}/dsh-home
         run: ${{ matrix.command }}
 
   pack:
